@@ -1,11 +1,23 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
+
+const categories = [
+  { to: "/", label: "Home" },
+  { to: "/business", label: "Business" },
+  { to: "/health", label: "Health" },
+  { to: "/science", label: "Science" },
+  { to: "/technology", label: "Technology" },
+  { to: "/entertainment", label: "Entertainment" },
+  { to: "/sports", label: "Sports" },
+];
+
 const Navbar = () => {
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <nav className="navbar navbar-expand-lg navbar-dark nm-navbar fixed-top">
       <div className="container-fluid">
-        <Link className="navbar-brand" to="#">
-          NewsMonkey
-        </Link>
+        <NavLink className="navbar-brand" to="/">
+          <span className="nm-brand-mark">🐵</span>
+          News<span className="nm-brand-accent">Monkey</span>
+        </NavLink>
         <button
           className="navbar-toggler"
           type="button"
@@ -19,45 +31,13 @@ const Navbar = () => {
         </button>
         <div className="collapse navbar-collapse" id="navbarSupportedContent">
           <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-            <li className="nav-item">
-              <Link className="nav-link" aria-current="page" to="/">
-                Home
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" aria-current="page" to="/business">
-                Business
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" aria-current="page" to="/health">
-                Health
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" aria-current="page" to="/science">
-                Science
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" aria-current="page" to="/technology">
-                Technology
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link
-                className="nav-link"
-                aria-current="page"
-                to="/entertainment"
-              >
-                Entertainment
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" aria-current="page" to="/sports">
-                Sports
-              </Link>
-            </li>
+            {categories.map(({ to, label }) => (
+              <li className="nav-item" key={to}>
+                <NavLink end={to === "/"} className="nav-link" to={to}>
+                  {label}
+                </NavLink>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

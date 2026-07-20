@@ -1,10 +1,10 @@
 import { Component } from "react";
 import Navbar from "./components/Navbar";
 import News from "./components/News";
+import Footer from "./components/Footer";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import LoadingBar from "react-top-loading-bar";
 
-//API Key:--->3748b28b63c24920918eea6c231b8895
 export default class App extends Component {
   apiKey = import.meta.env.VITE_NEWS_API_KEY;
   pageSize = 9;
@@ -18,9 +18,10 @@ export default class App extends Component {
   render() {
     return (
       <Router>
-        <div>
+        <div className="app-shell">
           <Navbar />
-          <LoadingBar color="#eeeeee" progress={this.state.progress} />
+          <LoadingBar color="#f59e0b" progress={this.state.progress} />
+          <div className="app-main">
           <Routes>
             <Route
               path="/"
@@ -116,6 +117,8 @@ export default class App extends Component {
               }
             />
           </Routes>
+          </div>
+          <Footer />
         </div>
       </Router>
     );

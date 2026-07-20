@@ -1,13 +1,7 @@
-import loader from "../assets/loader.gif";
 const Spinner = () => {
   return (
-    <div className="d-flex align-items-center justify-content-center ">
-      <img
-        src={loader}
-        alt="Page Loader"
-        className="my-5"
-        style={{ height: "2rem", width: "2rem" }}
-      />
+    <div className="nm-spinner-wrap">
+      <div className="nm-spinner" role="status" aria-label="Loading" />
     </div>
   );
 };

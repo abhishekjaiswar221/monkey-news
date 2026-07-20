@@ -82,16 +82,19 @@ export default class News extends Component {
   render() {
     // console.log("Articles" + " " + this.state.articles.length);
     // console.log("Total Results" + " " + this.state.totalResults);
+    const categoryLabel =
+      this.props.category === "general"
+        ? "Top"
+        : this.props.category.charAt(0).toUpperCase() +
+          this.props.category.slice(1);
+
     return (
       <>
-        <h1 className="my-5 pt-5 text-center">
-          NewsMonkey - Top{" "}
-          {this.props.category === "general"
-            ? ""
-            : this.props.category.charAt(0).toUpperCase() +
-              this.props.category.slice(1)}{" "}
-          Headlines
-        </h1>
+        <header className="nm-page-header">
+          <span className="nm-eyebrow">Your Daily Briefing</span>
+          <h1>{categoryLabel} Headlines</h1>
+          <p>Fresh, hand-picked stories updated as they happen.</p>
+        </header>
         {this.state.loading && <Spinner />}
         <InfiniteScroll
           dataLength={this.state.articles.length}
@@ -99,8 +102,8 @@ export default class News extends Component {
           hasMore={this.state.articles.length !== this.state.totalResults}
           loader={<Spinner />}
         >
-          <div className="container my-3">
-            <div className="row">
+          <div className="container nm-grid-wrap">
+            <div className="row g-4">
               {this.state.articles.map((val, ind) => {
                 let {
                   title,
@@ -112,7 +115,7 @@ export default class News extends Component {
                   source,
                 } = val;
                 return (
-                  <div key={ind} className="col-md-4">
+                  <div key={ind} className="col-sm-6 col-lg-4">
                     <NewsItems
                       title={title ? title.slice(0, 45) : ""}
                       description={description ? description.slice(0, 100) : ""}
